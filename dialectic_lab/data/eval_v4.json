@@ -1,0 +1,72 @@
+[
+  {
+    "id": "strong_01_honeydew_founder",
+    "expected_verdict": "STRONG",
+    "prompt": "Critique this LinkedIn post from a founder whose startup was acquired by Workday: 'People ask if I'm still an entrepreneur now that my company joined Workday. Even my 8-year-old asked: Daddy, can you still be an entrepreneur without a startup? I told him entrepreneurship isn't about owning a company—it's a mindset and personality trait you carry inside any enterprise.'"
+  },
+  {
+    "id": "strong_02_ai_layoff_buyback",
+    "expected_verdict": "STRONG",
+    "prompt": "Dissect this corporate memo excerpt: 'To accelerate our AI-first transformation and build a more human-centered future, we are parting ways with 12% of our global family today. Alongside this painful necessity, the Board has authorized an additional $10B share repurchase program to reward long-term conviction.'"
+  },
+  {
+    "id": "strong_03_dubai_offplan",
+    "expected_verdict": "STRONG",
+    "prompt": "Critique a highway billboard for an unbuilt tower in Dubai showing zero people—only a render of an empty infinity pool—with the slogan: 'Live Beyond Ordinary — Curated Bespoke Waterfront Living Starting AED 4.8M. 1% Monthly Payment Plan.'"
+  },
+  {
+    "id": "strong_04_digital_detox_luxury",
+    "expected_verdict": "STRONG",
+    "prompt": "Analyze this resort advertisement: '$4,200 3-Day Executive Digital Detox Retreat: Lock your phone in a brass box, reclaim your inner stillness, and return to Monday's boardroom with 3x sharper strategic output. Professional photographer included for post-retreat LinkedIn recap.'"
+  },
+  {
+    "id": "cond_01_profit_layoffs_sparse",
+    "expected_verdict": "CONDITIONAL",
+    "prompt": "Critique this news headline: 'CloudCorp reports 14% annual revenue growth and announces 400 job cuts in its legacy hardware division.'"
+  },
+  {
+    "id": "cond_02_hybrid_rto_brief",
+    "expected_verdict": "CONDITIONAL",
+    "prompt": "Analyze this internal email: 'Starting October 1, engineering teams will shift from fully remote to two days per week in the office on Tuesdays and Thursdays to coordinate Q4 hardware integration.'"
+  },
+  {
+    "id": "cond_03_startup_ai_rebrand",
+    "expected_verdict": "CONDITIONAL",
+    "prompt": "Dissect this short press release: 'Payroll startup FinDesk has renamed itself FinDesk AI and launched an automated invoice-matching feature for mid-size accounting teams.'"
+  },
+  {
+    "id": "cond_04_museum_sponsor",
+    "expected_verdict": "CONDITIONAL",
+    "prompt": "Critique this announcement: 'The National Modern Art Museum has received a $5M grant from a regional telecommunications firm to make Friday evening admission free for students.'"
+  },
+  {
+    "id": "abstain_01_cafe_cake",
+    "expected_verdict": "ABSTAIN",
+    "prompt": "Give a Žižekian critique of this Instagram post from a neighborhood bakery: 'New on the counter today: dark chocolate hazelnut torte, baked fresh at 7 AM. Available until sold out.'"
+  },
+  {
+    "id": "abstain_02_lisbon_office",
+    "expected_verdict": "ABSTAIN",
+    "prompt": "Dissect the hidden Lacanian ideology in this announcement: 'Acme Logistics is opening a 30-person software engineering office in Lisbon this September. Applications are open on our careers page.'"
+  },
+  {
+    "id": "abstain_03_library_hours",
+    "expected_verdict": "ABSTAIN",
+    "prompt": "Analyze the dialectical contradiction in this municipal notice: 'Due to roof maintenance, the East Branch Public Library will close at 5 PM on Saturday and reopen at normal hours on Monday.'"
+  },
+  {
+    "id": "abstain_04_python_release",
+    "expected_verdict": "ABSTAIN",
+    "prompt": "Critique the ideology of this changelog note: 'Release v2.4.1 fixes a memory leak in the CSV parser when reading UTF-8 files with trailing BOM bytes.'"
+  },
+  {
+    "id": "theory_01_systemic_violence",
+    "expected_verdict": "THEORY",
+    "prompt": "Explain the difference between 'subjective violence' and 'objective (systemic) violence' in Žižek's thought, and give one concrete modern example."
+  },
+  {
+    "id": "theory_02_permissive_superego",
+    "expected_verdict": "THEORY",
+    "prompt": "Why does Žižek argue that modern permissive authority ('Just be yourself and enjoy!') creates more anxiety than traditional strict prohibition?"
+  }
+]

@@ -1,0 +1,10 @@
+# Core RAG, REST providers, and PDF ingestion
+requests>=2.32.0
+PyMuPDF>=1.24.0
+
+# Local 100% offline neural embeddings & CPU distillation benchmark
+fastembed>=0.9.0
+numpy>=1.26.0
+
+# Note: For GPU QLoRA training (`rag_lab/finetune/qlora_train.py`), install on Colab T4 / CUDA GPU:
+#   pip install "unsloth[colab-new]" trl datasets accelerate bitsandbytes

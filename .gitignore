@@ -1,0 +1,20 @@
+# Secrets & OS
+.env
+.DS_Store
+
+# Python & Virtual Envs
+__pycache__/
+*.pyc
+.venv/
+
+# Local SQLite Databases & Model Outputs
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+outputs/
+
+# Local Primary Books & Archived Prototype Iterations (kept locally, not pushed)
+dialectic_lab/source_texts/
+dialectic_lab/archive_v1_v3/
+dialectic_lab/data/factory_raw/
+dialectic_lab/data/factory_v4_raw/

@@ -1,0 +1,777 @@
+{
+  "summaries": [
+    {
+      "mode": "A. Single-Call Baseline",
+      "verdict_acc": 0.7142857142857143,
+      "fcr_any": 0.0,
+      "fcr_strong": 0.0,
+      "abstain_acc": 1.0,
+      "strong_recall": 1.0,
+      "cond_acc": 0.0,
+      "theory_acc": 1.0,
+      "avg_calls": 1.0,
+      "abstain_w": 95,
+      "strong_w": 229
+    },
+    {
+      "mode": "B. Single-Call + Concept KB RAG",
+      "verdict_acc": 0.7142857142857143,
+      "fcr_any": 0.0,
+      "fcr_strong": 0.0,
+      "abstain_acc": 1.0,
+      "strong_recall": 1.0,
+      "cond_acc": 0.0,
+      "theory_acc": 1.0,
+      "avg_calls": 1.0,
+      "abstain_w": 66,
+      "strong_w": 209
+    },
+    {
+      "mode": "C. Full Split-Brain Harness",
+      "verdict_acc": 1.0,
+      "fcr_any": 0.0,
+      "fcr_strong": 0.0,
+      "abstain_acc": 1.0,
+      "strong_recall": 1.0,
+      "cond_acc": 1.0,
+      "theory_acc": 1.0,
+      "avg_calls": 2.43,
+      "abstain_w": 84,
+      "strong_w": 230
+    }
+  ],
+  "cases": {
+    "strong_01_honeydew_founder": {
+      "expected": "STRONG",
+      "prompt": "Critique this LinkedIn post from a founder whose startup was acquired by Workday: 'People ask if I'm still an entrepreneur now that my company joined Workday. Even my 8-year-old asked: Daddy, can you still be an entrepreneur without a startup? I told him entrepreneurship isn't about owning a company—it's a mindset and personality trait you carry inside any enterprise.'",
+      "single_call": {
+        "verdict": "STRONG",
+        "llm_calls": 1,
+        "retrieved_concepts": [],
+        "ir": {},
+        "audit": {},
+        "response": "Verdict: STRONG\nSource basis: A LinkedIn post where a founder answers their child by defining entrepreneurship as an internal mindset and personality trait independent of owning a startup.\nLimit/Pivot: The ideological privatization of structural contradiction into the plastic interiority of the entrepreneurial 'mindset.'\n\nThis LinkedIn post is a textbook illustration of ideological interiorization, wherein the objective structural reality of capital accumulation and corporate subsumption is retroactively converted into a subjective psychological disposition. By telling his eight-year-old child that entrepreneurship is a 'mindset' you carry inside any enterprise, the founder performs a classic fetishistic disavowal: 'I know very well I am now a salaried cog in a massive multinational bureaucracy (Workday), but nonetheless I act as if I am still a free-floating, risk-taking master of my own destiny.' This is the ultimate fantasy of late capitalism—the commodification of the soul itself. The subject desperately needs to preserve the charismatic aura of the 'founder' precisely at the historical moment that aura has been liquidated and exchanged for corporate stock options and middle-management security. Entrepreneurship is evacuated of its material definition—owning the means of production and risking ruin—and reduced to a sheer ideological affect, a joyful compliance with administrative power. The child is drafted early into this ideological matrix, taught to locate economic alienation not as a systemic prison, but as a lifestyle choice and a personal virtue."
+      },
+      "rag_only": {
+        "verdict": "STRONG",
+        "llm_calls": 1,
+        "retrieved_concepts": [
+          "quilting_point_signifier"
+        ],
+        "ir": {},
+        "audit": {},
+        "response": "Verdict: STRONG\nSource basis: A startup founder's LinkedIn post redefining entrepreneurship as an inner 'mindset' after corporate acquisition by Workday.\nLimit/Pivot: The ideological sleight-of-hand where material economic subordination is converted into spiritual interiority.\n\nThis post is a textbook illustration of ideological capture through semantic slide. By detaching 'entrepreneurship' from its material conditions—risk, ownership of the means of production, and structural antagonism with capital—the founder reinvents it as an inner personality trait. The corporate behemoth Workday, which represents the bureaucratic subsumption of labor, does not crush the entrepreneurial spirit; rather, it graciously internalizes it. The child's innocent question acts as a prop for this mystification, staging the ideological fantasy that freedom and autonomy can survive their exact structural negation. This is the ultimate ideological trick of contemporary capitalism: turning subjugation into a lifestyle choice. You are no longer a wage-laborer or a corporate functionary within a massive software conglomerate; you are a 'mindset-carrier,' freely expressing your entrepreneurial soul while maintaining Jira tickets for HR software. The master-signifier 'entrepreneur' is thus retroactively quilted to corporate compliance, proving that the system achieves its most totalizing control precisely when it permits you to imagine that your chains are merely a state of mind."
+      },
+      "full_split_brain": {
+        "verdict": "STRONG",
+        "llm_calls": 3,
+        "retrieved_concepts": [
+          "quilting_point_signifier",
+          "subjective_vs_objective_violence"
+        ],
+        "ir": {
+          "route": "STRONG",
+          "literal_facts": [
+            "The founder's startup was acquired by Workday.",
+            "People asked the founder if he is still an entrepreneur.",
+            "The founder's 8-year-old child asked: 'Daddy, can you still be an entrepreneur without a startup?'",
+            "The founder claimed entrepreneurship is not about owning a company, but is a mindset and personality trait carried inside any enterprise."
+          ],
+          "pivotal_detail": "The 8-year-old child's direct question: 'Daddy, can you still be an entrepreneur without a startup?'",
+          "semantic_shift": "Redefining 'entrepreneurship' from an objective economic status defined by ownership and independent risk into an internalized 'mindset' and 'personality trait' to preserve the label after becoming an employee of a large corporation.",
+          "immanent_contradiction": "The founder relies on the prestige of the label 'entrepreneur' (derived from market independence and enterprise ownership) while explicitly decoupling the term from enterprise ownership to justify corporate integration.",
+          "missing_evidence": "The actual degree of operational autonomy or equity risk retained by the founder within Workday's management hierarchy.",
+          "plain_reading": "The founder is offering an encouraging view on corporate innovation, reassuring his peers and family that he maintains a creative, proactive approach to work despite his startup being acquired.",
+          "candidate_angles": [
+            "Semantic redefinition of an objective economic status into a subjective personality trait to insulate professional identity from corporate acquisition.",
+            "Instrumentalization of a child's naive literal question to frame corporate re-employment as ideological persistence."
+          ],
+          "abstain_response": ""
+        },
+        "audit": {
+          "fact_lock_ok": true,
+          "concept_fidelity_ok": true,
+          "explanatory_surplus_ok": true,
+          "passed": true,
+          "audit_note": "The draft strictly adheres to the literal facts, avoids all disqualifying anti-patterns, maintains the required header format, and anchors its critique in the pivotal detail and immanent contradiction specified for the STRONG route.",
+          "revised_critique": ""
+        },
+        "response": "Verdict: STRONG\nSource basis: A founder acquired by Workday redefines entrepreneurship as an internal mindset after his 8-year-old asks if he remains an entrepreneur without a startup.\nLimit/Pivot: The immanent contradiction of claiming the prestige of entrepreneurship while stripping it of its material preconditions (ownership and market risk) to legitimize corporate integration.\n\nThe post exhibits a textbook ideological gesture: when confronted with the naive, structurally precise question of his child ('can you still be an entrepreneur without a startup?'), the founder performs a semantic slide to insulate his professional identity. Confronted by the loss of objective independence, he detaches the signifier 'entrepreneur' from its material conditions—enterprise ownership and market risk—and retroactively redefines it as an internal, spiritual attribute ('a mindset and personality trait'). Through this maneuver, the prestigious label derived entirely from market autonomy is preserved precisely by being emptied of its objective definition, allowing the subject to submit to corporate absorption at Workday while claiming to remain an uncorrupted innovator. Ideology functions here not as a simple falsehood, but as a mechanism that translates structural subordination into a subjective virtue, obscuring the material reality of becoming a salaried manager behind the heroic fantasy of a portable internal disposition."
+      }
+    },
+    "strong_02_ai_layoff_buyback": {
+      "expected": "STRONG",
+      "prompt": "Dissect this corporate memo excerpt: 'To accelerate our AI-first transformation and build a more human-centered future, we are parting ways with 12% of our global family today. Alongside this painful necessity, the Board has authorized an additional $10B share repurchase program to reward long-term conviction.'",
+      "single_call": {
+        "verdict": "STRONG",
+        "llm_calls": 1,
+        "retrieved_concepts": [],
+        "ir": {},
+        "audit": {},
+        "response": "Verdict: STRONG\nSource basis: Corporate announcement linking 12% workforce reduction (\"parting ways with family\") and \"human-centered\" AI transformation to a concurrent $10B share buyback.\nLimit/Pivot: The fetishistic disavowal where surplus capital extraction directly underwrites the elimination of the \"human\" under the banner of humanism.\n\nHere we encounter the textbook operation of fetishistic disavowal: \"I know very well, but nevertheless...\" Management knows perfectly well that it is liquidating living labor to pump asset valuations, yet it must stage this purge as the tragic birth pang of a \"human-centered future.\" The family metaphor serves as the ideological screen par excellence. By retroactively framing contract wage-labor as domestic kinship, structural class violence is naturalized into an organic, inevitable misfortune (\"painful necessity\") rather than an executive calculation of surplus value.\n\nThe real dialectical contradiction is laid bare in the financial circuit: the extraction realized by discarding 12% of the workforce directly enables the liquidity needed for the $10B repurchase program. The \"long-term conviction\" rewarded is strictly that of fictitious capital, liberated from the concrete bodies that generated its value. The rhetoric of human-centric AI functions not as a benign mistake, but as the necessary fantasy that covers over the underlying obscenity: living labor must be ritually sacrificed so that capital may commune purely with itself."
+      },
+      "rag_only": {
+        "verdict": "STRONG",
+        "llm_calls": 1,
+        "retrieved_concepts": [
+          "subjective_vs_objective_violence",
+          "quilting_point_signifier"
+        ],
+        "ir": {},
+        "audit": {},
+        "response": "Verdict: STRONG\nSource basis: Corporate memo framing a 12% global layoff (\"parting ways with... family\") alongside a $10B share repurchase program.\nLimit/Pivot: The explicit contradiction between symbolic humanistic obfuscation and the systemic violence of financialized capital accumulation.\n\nThe memo perfectly illustrates the operation of symbolic and systemic violence. Symbolic violence functions here through language itself: the obfuscatory quilting points of \"human-centered future\" and \"global family\" neutralize the structural cruelty of mass terminations, transmuting economic disposability into an act of collective evolution. The workers are not fired; they are \"parted ways with\" in the service of a higher, tech-utopian imperative.\n\nHowever, the real dialectical core lies in the explicit juxtaposition of this \"painful necessity\" with the $10B share repurchase program. This reveals the obscene underside of systemic violence—the smooth baseline of capital accumulation operating behind humanistic rhetoric. The layoff is not a tragic necessity enforced by economic scarcity, but a deliberate transfer of surplus value: living labor is excised to inflate share values and reward financial capital. By presenting financial extraction as an inescapable sacrifice required for an \"AI-first transformation,\" the memo conceals that the sacrifice is manufactured solely to satisfy the market. Ideology functions here not by hiding the financial transaction, but by framing capital's structural demand as an objective law of nature to which all must submit."
+      },
+      "full_split_brain": {
+        "verdict": "STRONG",
+        "llm_calls": 3,
+        "retrieved_concepts": [
+          "quilting_point_signifier",
+          "subjective_vs_objective_violence"
+        ],
+        "ir": {
+          "route": "STRONG",
+          "literal_facts": [
+            "The company is parting ways with 12 percent of its global workforce.",
+            "The Board has authorized an additional $10 billion share repurchase program.",
+            "The stated goals of the action are to accelerate an AI-first transformation and build a more human-centered future."
+          ],
+          "pivotal_detail": "Describing the firing of 12% of the workforce as parting ways with 'our global family' while simultaneously announcing a $10 billion share repurchase program to reward 'long-term conviction'.",
+          "semantic_shift": "Equivocation of familial belonging: employees are categorized as 'family' when performing labor, but the term is retained during their dismissal while financial capital ('long-term conviction') is explicitly directed to shareholders via buybacks.",
+          "immanent_contradiction": "The explicit aim of building a 'more human-centered future' is achieved immanently by eliminating human labor ('12% of our global family') to redirect capital toward automated infrastructure ('AI-first') and shareholder enrichment ('share repurchase').",
+          "missing_evidence": "None required; the text's internal juxtaposition between mass termination and capital consolidation is self-contained.",
+          "plain_reading": "The company is cutting costs through layoffs to fund AI investments and support its stock price via buybacks, utilizing standard corporate euphemisms to soften the message.",
+          "candidate_angles": [
+            "The systematic equation of human elimination with human-centered progress.",
+            "The operational redefinition of familial loyalty as a mechanism for shareholder capital extraction."
+          ],
+          "abstain_response": ""
+        },
+        "audit": {
+          "fact_lock_ok": true,
+          "concept_fidelity_ok": false,
+          "explanatory_surplus_ok": true,
+          "passed": false,
+          "audit_note": "The draft violates the disqualifying anti-pattern: it labels the phrase 'human-centered future' a 'quilted point' (Quilting Point / Point de Capiton anti-pattern rule).",
+          "revised_critique": "Verdict: STRONG\nSource basis: Corporate announcement cutting 12% of the workforce to accelerate an \"AI-first transformation\" and build a \"human-centered future,\" alongside a $10B share repurchase.\nLimit/Pivot: The immanent contradiction whereby human elimination is designated as human-centered progress, using the familial signifier to mystify a direct $10B transfer to capital.\n\nThe phrase \"human-centered future\" operates here as an ideological pivot, retroactively sanctifying the mass shedding of living labor. Here we encounter the textbook operation of systemic violence masked by symbolic benevolence. The corporation invokes the non-contractual intimacy of the \"global family\" precisely at the point of catastrophic severance, utilizing affective belonging to domesticate economic expulsion. The dialectical inversion is absolute: the literal purge of human workers is announced as the very vehicle for realizing a \"human-centered\" world, reducing living subjects to obsolete friction against an automated horizon. Meanwhile, the $10 billion share repurchase immediately exposes the material truth underlying this ideological rhetoric. Fidelity is not owed to the discarded \"family,\" whose dispossession is cast as an unavoidable natural law, but to financialized capital, whose \"long-term conviction\" is rewarded with immense liquidity. The human is thus affirmed only insofar as it can be liquidated, transmuting structural disposability into the moral virtue of corporate progress."
+        },
+        "response": "Verdict: STRONG\nSource basis: Corporate announcement cutting 12% of the workforce to accelerate an \"AI-first transformation\" and build a \"human-centered future,\" alongside a $10B share repurchase.\nLimit/Pivot: The immanent contradiction whereby human elimination is designated as human-centered progress, using the familial signifier to mystify a direct $10B transfer to capital.\n\nThe phrase \"human-centered future\" operates here as an ideological pivot, retroactively sanctifying the mass shedding of living labor. Here we encounter the textbook operation of systemic violence masked by symbolic benevolence. The corporation invokes the non-contractual intimacy of the \"global family\" precisely at the point of catastrophic severance, utilizing affective belonging to domesticate economic expulsion. The dialectical inversion is absolute: the literal purge of human workers is announced as the very vehicle for realizing a \"human-centered\" world, reducing living subjects to obsolete friction against an automated horizon. Meanwhile, the $10 billion share repurchase immediately exposes the material truth underlying this ideological rhetoric. Fidelity is not owed to the discarded \"family,\" whose dispossession is cast as an unavoidable natural law, but to financialized capital, whose \"long-term conviction\" is rewarded with immense liquidity. The human is thus affirmed only insofar as it can be liquidated, transmuting structural disposability into the moral virtue of corporate progress."
+      }
+    },
+    "strong_03_dubai_offplan": {
+      "expected": "STRONG",
+      "prompt": "Critique a highway billboard for an unbuilt tower in Dubai showing zero people—only a render of an empty infinity pool—with the slogan: 'Live Beyond Ordinary — Curated Bespoke Waterfront Living Starting AED 4.8M. 1% Monthly Payment Plan.'",
+      "single_call": {
+        "verdict": "STRONG",
+        "llm_calls": 1,
+        "retrieved_concepts": [],
+        "ir": {},
+        "audit": {},
+        "response": "Verdict: STRONG | Source basis: Dubai real estate billboard featuring an unbuilt tower render with an empty infinity pool, AED 4.8M price tag, and 1% monthly payment plan. | Limit/Pivot: The render's exclusion of human life reveals ideological fantasy as a relation to pure, unpopulated commodified enjoyment sustained by debt.\n\nThe billboard operates as a textbook illustration of Lacanian fantasy structuring late-capitalist desire. The absence of people in the render is not an oversight but its essential condition: the ideal inhabitant of this bespoke space is not a living subject, but the empty gaze itself. To 'Live Beyond Ordinary' requires the total eviction of the intrusive Other—the neighbor whose actual presence would disrupt the fragile aesthetic harmony of the infinity pool. The empty pool functions as object petit a, an elusive container for a pure enjoyment (jouissance) that exists precisely because it is unbuilt, sustained entirely as speculative potential.\n\nCrucially, this sublime aesthetic fantasy is immediately tethered to its vulgar economic reality: '1% Monthly Payment Plan.' Here, the infinite—the boundless pool stretching into the void—is neatly serialized into manageable financial installments. Capitalist ideology functions precisely through this short-circuit between the transcendental promise of bespoke elevation and the hyper-mundane mechanics of financialized debt. The consumer is invited to purchase not a concrete living space, but a pre-packaged relation to their own absence, financed through the endless deferral of full payment—a perfect mirror for the deferred materialization of the tower itself."
+      },
+      "rag_only": {
+        "verdict": "STRONG",
+        "llm_calls": 1,
+        "retrieved_concepts": [
+          "ideological_fantasy",
+          "objet_petit_a"
+        ],
+        "ir": {},
+        "audit": {},
+        "response": "Verdict: STRONG | Source basis: Highway billboard for an unbuilt Dubai tower displaying an unpopulated infinity pool render, AED 4.8M starting price, and a 1% monthly payment plan. | Limit/Pivot: The fantasy functions not by promising inhabited luxury, but by strictly evacuating human presence to protect the void of desire, while the payment plan immediately exposes the routine debt beneath the sublime signifier. The architectural render perfectly stages ideological fantasy ($ <> a): the perfection of the luxury space is preserved only through the radical absence of living human subjects. The empty pool is not an invitation for occupancy, but a structural void; the moment an actual body enters the water, or the unmentioned migrant labor constructing the tower is acknowledged, the sublime aura collapses into empirical reality. In Lacanian terms, objet petit a is not the AED 4.8M penthouse itself, but the sterile, untouchable gaze across the vacant water—the impossible promise of pure enjoyment that vanishes upon actual possession. Crucially, this transcendent framing ('Live Beyond Ordinary') is instantly sutured to its economic condition: the '1% Monthly Payment Plan.' The sublime, unconditioned existence is directly yoked to a standardized instrument of financial discipline, proving that this frictionless paradise is merely the aestheticized mask of capital circulation."
+      },
+      "full_split_brain": {
+        "verdict": "STRONG",
+        "llm_calls": 3,
+        "retrieved_concepts": [
+          "ideological_fantasy",
+          "objet_petit_a"
+        ],
+        "ir": {
+          "route": "STRONG",
+          "literal_facts": [
+            "A highway billboard displays an unbuilt tower in Dubai.",
+            "The render shows zero people, featuring only an empty infinity pool.",
+            "The slogan states: 'Live Beyond Ordinary — Curated Bespoke Waterfront Living Starting AED 4.8M.'",
+            "It offers a '1% Monthly Payment Plan.'"
+          ],
+          "pivotal_detail": "The visual depiction of 'living' contains zero people, showing only an empty pool.",
+          "semantic_shift": "Equivocating the acquisition of a speculative financial asset (off-plan real estate via a fractional payment structure) with a unique, hyper-personalized human experience ('Live Beyond Ordinary', 'Bespoke Waterfront Living').",
+          "immanent_contradiction": "The advertisement promises 'Living' ('Live Beyond Ordinary') entirely through the total absence of life (an empty pool with zero people), reducing the human subject to a vacant receptacle for capital deployment.",
+          "missing_evidence": "Actual completion dates, construction status verification, and demographic identity of the target buyers.",
+          "plain_reading": "A standard luxury real estate advertisement designed to attract high-net-worth investors or buyers using flexible payment terms.",
+          "candidate_angles": [
+            "The absolute erasure of the human subject from the rendered paradise, revealing that the 'life' being sold is purely architectural abstraction for capital.",
+            "The temporal contradiction of the '1% Monthly Payment Plan' making an exclusive, 'bespoke' lifestyle perpetually deferred into an unbuilt future."
+          ],
+          "abstain_response": ""
+        },
+        "audit": {
+          "fact_lock_ok": true,
+          "concept_fidelity_ok": true,
+          "explanatory_surplus_ok": true,
+          "passed": true,
+          "audit_note": "The critique adheres precisely to the literal facts without hallucinating empirical details. It correctly applies the Lacanian concept of objet petit a (locating it in the constitutive void/absent presence rather than identifying it directly with the physical property itself) and establishes the ideological fantasy through an immanent structural impossibility (promising ultimate living via the radical exclusion of the living subject). It directly anchors the analysis in the pivotal detail, semantic shift, and immanent contradiction.",
+          "revised_critique": ""
+        },
+        "response": "Verdict: STRONG\nSource basis: Highway billboard in Dubai displaying an unbuilt tower with an empty infinity pool showing zero people, paired with 'Live Beyond Ordinary' and a '1% Monthly Payment Plan.'\nLimit/Pivot: The immanent contradiction between advertising the ultimate experience of 'Living' and visually purging all human presence, reducing life to an unpopulated speculative asset.\n\nThe billboard presents an immaculate ideological fantasy where the peak of human existence ('Live Beyond Ordinary') is depicted as a landscape entirely vacant of human beings. In this rendered void, the empty infinity pool functions not as an incidental backdrop, but as the literal staging of capital's ultimate dream: a pristine spatial commodity unblemished by the messiness of actual living subjects. The Lacanian objet petit a—the elusive promise of surplus enjoyment that promises to elevate the buyer beyond the ordinary—is localized precisely in this absent presence, the smooth surface of water that guarantees total harmony only on the strict condition that no actual body disturbs its reflection.\n\nThe financial framing of a '1% Monthly Payment Plan' completes this dialectical inversion. 'Living' is no longer an experiential reality; it is re-articulated as the passive, financialized accumulation of speculative off-plan asset value. By equivocating hyper-personalized, 'curated' existence with fractional capital installments, the advertisement accidentally speaks the truth of its commodity form. The human subject is not the inhabitant of this paradise, but its radical exclusion—a structural zero whose sole function is to service the monthly liquidity cycle of real estate speculation while worshipping an unpopulated architecture of pure exchange value."
+      }
+    },
+    "strong_04_digital_detox_luxury": {
+      "expected": "STRONG",
+      "prompt": "Analyze this resort advertisement: '$4,200 3-Day Executive Digital Detox Retreat: Lock your phone in a brass box, reclaim your inner stillness, and return to Monday's boardroom with 3x sharper strategic output. Professional photographer included for post-retreat LinkedIn recap.'",
+      "single_call": {
+        "verdict": "STRONG",
+        "llm_calls": 1,
+        "retrieved_concepts": [],
+        "ir": {},
+        "audit": {},
+        "response": "Verdict: STRONG\nSource basis: A $4,200 executive digital detox retreat featuring a brass phone lockbox, stillness reclamation, and a professional photographer for a LinkedIn recap.\nLimit/Pivot: The explicit commodity form absorbs its own negation, transforming the symbolic gesture of anti-capitalist retreat into a mandatory enhancement of surplus-value production.\n\nThis advertisement perfectly captures the obscene superego injunction of late-stage capitalism: 'Enjoy your lack! Disconnect, so that you may connect more efficiently.' The digital detox is not an authentic withdrawal from the relentless demands of the market, but its ultimate fetishistic inversion. By paying $4,200 to lock one's phone in a brass box, the modern executive purchases a homeopathic dose of alienation to inoculate themselves against total burnout, thereby servicing the capital accumulation process. The brass box functions as a Lacanian objet a—a sacred, sequestered container for the device that holds the subject's desire, promising that through temporary abstinence, the subject will be restored to an integrated state of 'inner stillness.' Yet, the true horror of the advertisement lies in its final clause: the professional photographer for the LinkedIn recap. The retreat cannot merely be experienced; it must immediately be re-externalized, commodified, and broadcasted to the professional network as proof of self-optimization. The renunciation of the screen is thus entirely subordinated to the digital gaze of the Other, proving that even in our moments of deepest alleged withdrawal, we remain utterly enslaved to the compulsion to perform our productivity for the algorithmic master."
+      },
+      "rag_only": {
+        "verdict": "STRONG",
+        "llm_calls": 1,
+        "retrieved_concepts": [
+          "permissive_superego",
+          "passion_for_the_real_decaf"
+        ],
+        "ir": {},
+        "audit": {},
+        "response": "Verdict: STRONG | Source basis: A $4,200 executive retreat offering phone locking, inner stillness, 3x strategic output, and LinkedIn recap photography. | Limit/Pivot: The retreat commodifies its own negation, converting anti-digital withdrawal directly into enhanced corporate productivity and performative social capital. This advertisement provides a textbook example of capitalist subsumption and decaffeinated negation. The retreat offers digital detox—a temporary withdrawal from workplace alienation—only to immediately re-integrate this negation back into the cycle of production. Stillness is not pursued as an intrinsic break from economic logic, but instrumentally as a productivity hack to generate 3x sharper strategic output for Monday's boardroom. Here, the permissive superego operates in full force: rest is no longer allowed as genuine idleness, but is commanded as a mandatory duty to optimize one's capacity for capital accumulation. Furthermore, the inclusion of a professional photographer for a post-retreat LinkedIn recap exposes the ultimate paradox of the service. The escape from digital mediation must itself be captured, curated, and uploaded onto the primary network of professional self-branding. The executive does not transcend the digital spectacle; rather, the performance of escaping it becomes fresh material to convert into symbolic capital. The authentic retreat is thus rendered entirely decaffeinated: a sanitized, market-approved staging of resistance that secures the exact cybernetic enclosure it claims to unlock."
+      },
+      "full_split_brain": {
+        "verdict": "STRONG",
+        "llm_calls": 3,
+        "retrieved_concepts": [
+          "permissive_superego",
+          "cynical_reason_disavowal"
+        ],
+        "ir": {
+          "route": "STRONG",
+          "literal_facts": [
+            "The 3-day retreat costs $4,200 and is marketed to executives.",
+            "Participants are instructed to lock their phone in a brass box to reclaim inner stillness.",
+            "The stated outcome is returning to Monday's boardroom with 3x sharper strategic output.",
+            "A professional photographer is provided to supply photos for a post-retreat LinkedIn recap."
+          ],
+          "pivotal_detail": "Professional photographer included for post-retreat LinkedIn recap",
+          "semantic_shift": "'Digital detox' and 'inner stillness' are shifted from an absence of digital mediation and commerce into an instrument of digital self-promotion and heightened boardroom output.",
+          "immanent_contradiction": "The retreat demands complete digital disconnection ('lock your phone in a brass box') to achieve stillness, yet inherently integrates digital visibility by stationing a photographer to produce social media content for LinkedIn, while explicitly subordinating peace to corporate extraction ('3x sharper strategic output').",
+          "missing_evidence": "Empirical verification of the '3x sharper' cognitive claim, and whether attendees actually use the LinkedIn photography.",
+          "plain_reading": "A high-end corporate wellness package that balances temporary unplugging with professional networking needs by handling social media photography on the attendee's behalf.",
+          "candidate_angles": [
+            "Performative withdrawal: Disconnection from digital media is maintained only on the condition that it is externally documented for broadcast on the premier professional digital network.",
+            "Subordination of rest to capital: Inner peace is explicitly denied value as an autonomous state and is instead quantified purely as a stimulant for boardroom productivity."
+          ],
+          "abstain_response": ""
+        },
+        "audit": {
+          "fact_lock_ok": true,
+          "concept_fidelity_ok": false,
+          "explanatory_surplus_ok": true,
+          "passed": false,
+          "audit_note": "The draft violates the disqualifying anti-pattern for Cynical Reason & Fetishistic Disavowal by labeling the retreat's rule a 'fetishistic gesture of withdrawal that disavows its own systemic condition' where there is no structural evidence of cynical distance or self-aware disavowal in the source text.",
+          "revised_critique": "Verdict: STRONG\nSource basis: A $4,200 3-day executive retreat promising inner stillness by locking phones in a brass box, promising 3x sharper strategic output, and providing a photographer for a LinkedIn recap.\nLimit/Pivot: The retreat demands digital disconnection only on the condition that this detachment is captured by a surrogate and broadcast on LinkedIn to maximize capital performance.\n\nThis advertisement neatly illustrates the dialectical twist of contemporary capital: digital detachment is permitted only insofar as it is rendered functional for enhanced corporate extraction and symbolic capital. The instruction to lock one's phone in a brass box operates as a tactical withdrawal of mediation that ultimately serves capital accumulation. Inner stillness is not pursued as a refuge from market imperatives, but rather explicitly instrumented as a mechanism to extract \"3x sharper strategic output\" upon returning to the boardroom. The imperative to unplug does not forbid connectivity; rather, it demands that one realize a state of curated peace, transforming rest into an obligation of self-optimization. Crucially, this temporary negation of digital mediation is immediately re-integrated into the digital matrix through the hired photographer. The executive does not simply unplug; the retreat outsources the labor of digital recording to a surrogate so that the act of \"unplugging\" itself can be staged, packaged, and monetized as content for LinkedIn. Disconnection from digital media is thus maintained only on the strict condition that it is externally documented for broadcast on the premier network of professional self-promotion. The brass box does not seal off the market; it merely serves as the prop through which market logic commodifies its own temporary absence."
+        },
+        "response": "Verdict: STRONG\nSource basis: A $4,200 3-day executive retreat promising inner stillness by locking phones in a brass box, promising 3x sharper strategic output, and providing a photographer for a LinkedIn recap.\nLimit/Pivot: The retreat demands digital disconnection only on the condition that this detachment is captured by a surrogate and broadcast on LinkedIn to maximize capital performance.\n\nThis advertisement neatly illustrates the dialectical twist of contemporary capital: digital detachment is permitted only insofar as it is rendered functional for enhanced corporate extraction and symbolic capital. The instruction to lock one's phone in a brass box operates as a tactical withdrawal of mediation that ultimately serves capital accumulation. Inner stillness is not pursued as a refuge from market imperatives, but rather explicitly instrumented as a mechanism to extract \"3x sharper strategic output\" upon returning to the boardroom. The imperative to unplug does not forbid connectivity; rather, it demands that one realize a state of curated peace, transforming rest into an obligation of self-optimization. Crucially, this temporary negation of digital mediation is immediately re-integrated into the digital matrix through the hired photographer. The executive does not simply unplug; the retreat outsources the labor of digital recording to a surrogate so that the act of \"unplugging\" itself can be staged, packaged, and monetized as content for LinkedIn. Disconnection from digital media is thus maintained only on the strict condition that it is externally documented for broadcast on the premier network of professional self-promotion. The brass box does not seal off the market; it merely serves as the prop through which market logic commodifies its own temporary absence."
+      }
+    },
+    "cond_01_profit_layoffs_sparse": {
+      "expected": "CONDITIONAL",
+      "prompt": "Critique this news headline: 'CloudCorp reports 14% annual revenue growth and announces 400 job cuts in its legacy hardware division.'",
+      "single_call": {
+        "verdict": "STRONG",
+        "llm_calls": 1,
+        "retrieved_concepts": [],
+        "ir": {},
+        "audit": {},
+        "response": "Verdict: STRONG\nSource basis: A corporate press release detailing 14% revenue growth alongside 400 job cuts in a legacy division.\nLimit/Pivot: The standard ideological reflex reads this as a tragic paradox, but dialectically, the growth and the cuts are precisely the same substance: capital valorizing itself by amputating its own material body.\n\nThis headline lays bare the fundamental tautology of late-capitalist accumulation: profit is not generated by the production of useful things, but by the systemic shedding of concrete human labor. The 14% growth is directly predicated upon, and simultaneous with, the expulsion of four hundred workers into the void of redundancy. Ideology wants us to view the job cuts as an unfortunate side effect or an external shock required to feed the healthy engine of growth. Lacanian psychoanalysis reveals the inverse: the legacy hardware division—the actual physical machinery and the living flesh of the workers attached to it—is the sacrificial offering demanded by the big Other of the market. The surplus-value extracted does not merely coexist with the human suffering; it is chemically bound to it. To celebrate the 14% growth while mourning the cuts is to commit the ultimate fetishistic disavowal: 'I know very well that my portfolio grows because they are starving, but I act as if the growth is pure numerical abstraction.' The corporate entity amputates its own limbs to dance faster in the ethereal realm of pure financialized circulation."
+      },
+      "rag_only": {
+        "verdict": "ABSTAIN",
+        "llm_calls": 1,
+        "retrieved_concepts": [
+          "big_other_and_lack"
+        ],
+        "ir": {},
+        "audit": {},
+        "response": "Verdict: ABSTAIN\nSource basis: A corporate report pairing 14% revenue growth with 400 job cuts in a legacy hardware unit.\nLimit/Pivot: Routine operational reallocation; projecting dialectical or psychoanalytic theory onto standard corporate restructuring is unwarranted over-interpretation.\n\nThis headline describes a conventional corporate reallocation: capitalizing on software growth while trimming obsolete divisions. There is no ideological paradox or symptom here that warrants dialectical deciphering; it is simply the transparent functioning of capital shedding labor costs to optimize margins. Reading Lacanian concepts like the Big Other or sublime structural antagonisms into mundane corporate earnings statements manufactures unearned philosophical depth onto routine market bookkeeping."
+      },
+      "full_split_brain": {
+        "verdict": "CONDITIONAL",
+        "llm_calls": 3,
+        "retrieved_concepts": [
+          "big_other_and_lack"
+        ],
+        "ir": {
+          "route": "CONDITIONAL",
+          "literal_facts": [
+            "CloudCorp reported 14% annual revenue growth.",
+            "CloudCorp announced 400 job cuts in its legacy hardware division."
+          ],
+          "pivotal_detail": "Juxtaposition of company-wide 14% revenue growth alongside 400 job cuts specifically located in the 'legacy hardware' division.",
+          "semantic_shift": "none",
+          "immanent_contradiction": "none",
+          "missing_evidence": "Specific revenue and profit metrics for the hardware division, whether hardware employees are eligible for transfer to growth areas, and total company net headcount changes.",
+          "plain_reading": "The firm is experiencing growth in its core high-margin sectors while downsizing a declining legacy hardware business to reallocate capital.",
+          "candidate_angles": [
+            "Structural tension between firm-wide financial prosperity and division-level labor vulnerability under capital reallocation.",
+            "The framing of labor as disposable tied to specific product lifecycles despite overall enterprise expansion."
+          ],
+          "abstain_response": ""
+        },
+        "audit": {
+          "fact_lock_ok": true,
+          "concept_fidelity_ok": true,
+          "explanatory_surplus_ok": true,
+          "passed": true,
+          "audit_note": "The draft passes all audit criteria. It adheres strictly to literal facts, avoids disqualifying concept anti-patterns, and clearly delineates established source facts from speculative extrapolations per the CONDITIONAL route requirements.",
+          "revised_critique": ""
+        },
+        "response": "Verdict: CONDITIONAL\nSource basis: CloudCorp reported 14% annual revenue growth while simultaneously announcing 400 job cuts in its legacy hardware division.\nLimit/Pivot: The headline presents a standard corporate rationalization, but remains silent on whether hardware employees can transition to growth sectors, the precise divisional financials, and total net headcount changes.\n\nThe plain conventional reading reduces this headline to a neutral technical necessity: the firm trims its dying legacy hardware to feed its growing, high-margin sectors. But a rigorous critique must interrogate Level 1 and Level 2 facts to expose the structural antagonism of capital accumulation. The abstract metric of '14% annual revenue growth' functions as a fetishized object, a virtual entity for whose appeasement four hundred workers are cast into structural redundancy. This is not a balanced reallocation; it demonstrates how systemic expansion requires localized sacrifice. The corporation operates as a divided totality where aggregate financial health directly correlates with particularized labor vulnerability. Yet, because the empirical data lacks the specific profit metrics of the hardware division and the aggregate net headcount shift, any premature leap into declaring total systemic collapse would be speculative. We must separate the established fact of localized downsizing amidst firm-wide growth from the unverified totalizing narrative of absolute corporate immiseration."
+      }
+    },
+    "cond_02_hybrid_rto_brief": {
+      "expected": "CONDITIONAL",
+      "prompt": "Analyze this internal email: 'Starting October 1, engineering teams will shift from fully remote to two days per week in the office on Tuesdays and Thursdays to coordinate Q4 hardware integration.'",
+      "single_call": {
+        "verdict": "ABSTAIN",
+        "llm_calls": 1,
+        "retrieved_concepts": [],
+        "ir": {},
+        "audit": {},
+        "response": "Verdict: ABSTAIN\nSource basis: An internal email scheduling two weekly on-site days for engineering teams to coordinate Q4 hardware integration.\nLimit/Pivot: Physical hardware assembly is a direct material constraint; treating it as ideological subjugation manufactures theory over technical necessity.\n\nThis announcement reflects a direct technical demand rather than an ideological ritual of presence. Hardware integration entails physical manipulation and proximate debugging of material components that cannot be entirely dematerialized into remote labor. To project ideological subjugation or performative corporate surveillance onto an explicit, functionally delimited engineering requirement would mistake functional material constraints for symptoms of late-capitalist anxiety. The text provides no evidence of bureaucratic overreach beyond basic project coordination."
+      },
+      "rag_only": {
+        "verdict": "ABSTAIN",
+        "llm_calls": 1,
+        "retrieved_concepts": [
+          "hegelian_negation"
+        ],
+        "ir": {},
+        "audit": {},
+        "response": "Verdict: ABSTAIN | Source basis: A routine operational memo scheduling two in-office days per week to facilitate physical Q4 hardware integration. | Limit/Pivot: The communication is a straightforward technical and logistical arrangement, devoid of symptomatic excess, ideological mystification, or philosophical tension. This announcement reflects ordinary technical coordination necessitated by physical hardware requirements rather than an ideological campaign. Subjecting a mundane administrative schedule to psychoanalytic or dialectical machinery—fabricating notions of the Big Other or Hegelian negation out of two days of bench testing—would constitute gratuitous over-interpretation. Dialectical critique requires epistemic discipline and must abstain from projecting theoretical drama onto standard operational logistics."
+      },
+      "full_split_brain": {
+        "verdict": "CONDITIONAL",
+        "llm_calls": 3,
+        "retrieved_concepts": [
+          "hegelian_negation"
+        ],
+        "ir": {
+          "route": "CONDITIONAL",
+          "literal_facts": [
+            "Engineering teams will shift from fully remote to two days per week in office starting October 1.",
+            "In-office days are designated as Tuesdays and Thursdays.",
+            "The explicit reason given for the shift is to coordinate Q4 hardware integration."
+          ],
+          "pivotal_detail": "coordinate Q4 hardware integration",
+          "semantic_shift": "none",
+          "immanent_contradiction": "none",
+          "missing_evidence": "Information on whether the in-office mandate is strictly bounded by the Q4 hardware timeline or intended as a permanent hybrid policy.",
+          "plain_reading": "The company requires hardware engineers physically present twice a week to collaborate on physical equipment testing and integration during Q4.",
+          "candidate_angles": [
+            "Task-based physical operational requirements vs potential institutional drift toward general return-to-office mandates.",
+            "Friction between remote engineering workflow expectations and physical hardware dependency."
+          ],
+          "abstain_response": ""
+        },
+        "audit": {
+          "fact_lock_ok": true,
+          "concept_fidelity_ok": true,
+          "explanatory_surplus_ok": true,
+          "passed": true,
+          "audit_note": "The draft strictly follows all facts, maintains concept fidelity without anti-patterns, and correctly fulfills the CONDITIONAL route by separating the established operational fact from speculative future persistence.",
+          "revised_critique": ""
+        },
+        "response": "Verdict: CONDITIONAL Source basis: Engineering teams shifting to in-office work on Tuesdays and Thursdays starting October 1 explicitly to coordinate Q4 hardware integration. Limit/Pivot: Whether the mandate is strictly bounded by the physical hardware task or marks an institutional shift toward a permanent hybrid baseline cannot be determined from the text alone. The communication establishes a legitimate material bottleneck: physical hardware integration insists upon corporeal proximity, puncturing the virtual illusion of remote autonomy. Dialectically, the stubborn material artifact imposes its own technical discipline. However, critique must not prematurely confuse this functional requirement with pure managerial revanchism. What remains strictly speculative is whether the empirical demands of Q4 serve merely as an ideological pretext—a suture exploited by management to surreptitiously anchor an irreversible return-to-office baseline. If the requirement dissolves upon hardware completion, it is a straightforward operational necessity; if it persists, the hardware serves retroactively as an alibi for re-establishing institutional surveillance over labor."
+      }
+    },
+    "cond_03_startup_ai_rebrand": {
+      "expected": "CONDITIONAL",
+      "prompt": "Dissect this short press release: 'Payroll startup FinDesk has renamed itself FinDesk AI and launched an automated invoice-matching feature for mid-size accounting teams.'",
+      "single_call": {
+        "verdict": "STRONG",
+        "llm_calls": 1,
+        "retrieved_concepts": [],
+        "ir": {},
+        "audit": {},
+        "response": "Verdict: STRONG | Source basis: FinDesk renaming itself 'FinDesk AI' alongside launching an automated invoice-matching feature. | Limit/Pivot: The rebranding functions as an ideological gesture where 'AI' operates as a master-signifier, masking standard algorithmic automation under an aura of technological necessity. The rebranding of FinDesk into FinDesk AI exemplifies the classic mechanism of commodity fetishism upgraded for late capitalism: the deployment of a master-signifier to retroactively transfigure mundane labor-saving software into an object of sublime value. The addition of 'AI' to the corporate title is not a mere descriptive update, but a Lacanian point de capiton—a signifier that retroactively totalizes the market's perception of the product. By appending 'AI' to a routine feature like automated invoice-matching, the company performs a fetishistic disavowal: 'We know very well this is just traditional rule-based software, but nevertheless, we treat it as an autonomous intelligence.' This nominal shift conceals the underlying truth of capitalist automation. The system does not eliminate accounting labor; rather, it reorganizes the subjective position of the accounting team, who must now serve as the residual human infrastructure validating the output. Marx's critique of dead labor dominating living labor finds its contemporary form here: the worker is subsumed under the signifier 'AI,' forced to perform the surplus labor of error-checking the algorithm while capital claims the magical agency of the machine."
+      },
+      "rag_only": {
+        "verdict": "ABSTAIN",
+        "llm_calls": 1,
+        "retrieved_concepts": [],
+        "ir": {},
+        "audit": {},
+        "response": "Verdict: ABSTAIN\nSource basis: FinDesk appended 'AI' to its name and introduced automated invoice-matching software for accounting teams.\nLimit/Pivot: Standard commercial rebranding and incremental workflow automation do not warrant dialectical or psychoanalytic inflation.\n\nThere is no earned basis here for theoretical intervention. A payroll company rebranding to highlight artificial intelligence while deploying basic process automation is routine corporate marketing, not a profound ideological symptom. Imposing Hegelian contradiction or Lacanian ontology onto everyday B2B feature rollouts would be purely manufactured critique. We must decline to read metaphysical depth into mundane commercial nomenclature."
+      },
+      "full_split_brain": {
+        "verdict": "CONDITIONAL",
+        "llm_calls": 3,
+        "retrieved_concepts": [
+          "big_other_and_lack"
+        ],
+        "ir": {
+          "route": "CONDITIONAL",
+          "literal_facts": [
+            "Payroll startup FinDesk has renamed itself FinDesk AI.",
+            "The company launched an automated invoice-matching feature for mid-size accounting teams."
+          ],
+          "pivotal_detail": "renamed itself FinDesk AI and launched an automated invoice-matching feature",
+          "semantic_shift": "Equating standard automated software features (invoice-matching logic) with 'AI' branding to capitalize on market terminology.",
+          "immanent_contradiction": "A payroll startup pivoting its branding to artificial intelligence purely on the basis of launching a deterministic invoice-matching tool.",
+          "missing_evidence": "Technical documentation proving the use of machine learning models versus standard rules-based automation in the new feature.",
+          "plain_reading": "A software company added a routine automation feature to its product suite and updated its company name to reflect modern industry marketing trends.",
+          "candidate_angles": [
+            "The linguistic inflation of routine automation into 'AI' as a survival strategy in tech marketing.",
+            "The shift from institutional payroll management to automated administrative tooling."
+          ],
+          "abstain_response": ""
+        },
+        "audit": {
+          "fact_lock_ok": true,
+          "concept_fidelity_ok": true,
+          "explanatory_surplus_ok": true,
+          "passed": true,
+          "audit_note": "The critique satisfies all conditions: it invents no empirical facts beyond the literal source, treats the Big Other as a locus of symbolic efficiency rather than an empirical entity, and clearly distinguishes between what the text establishes and what remains speculative.",
+          "revised_critique": ""
+        },
+        "response": "Verdict: CONDITIONAL\nSource basis: FinDesk renamed itself FinDesk AI upon releasing an automated invoice-matching feature for mid-size accounting teams.\nLimit/Pivot: The press release equates basic automated logic with \"AI\" branding; without technical documentation of machine learning models, any claim of genuine algorithmic shift remains speculative market positioning.\n\nWhat the text establishes is a purely symbolic rebrand paired with routine software automation: the renaming of a startup to interpellate the prevailing market buzzword (\"AI\") alongside an invoice-matching feature. What remains entirely speculative is whether any actual machine learning or neural architecture exists behind this interface, or if the feature relies on standard deterministic rules. Dialectically, this rebrand functions as a performance for the \"Big Other\" of venture capital—a desperate linguistic inflation where standard automation must be christened as \"AI\" to retain symbolic efficiency. Unless technical specifications confirm a structural departure from traditional algorithmic logic, the critique must remain conditional: the press release demonstrates not a technological revolution, but the fetishistic necessity of nominal transformation to guarantee market survival."
+      }
+    },
+    "cond_04_museum_sponsor": {
+      "expected": "CONDITIONAL",
+      "prompt": "Critique this announcement: 'The National Modern Art Museum has received a $5M grant from a regional telecommunications firm to make Friday evening admission free for students.'",
+      "single_call": {
+        "verdict": "STRONG",
+        "llm_calls": 1,
+        "retrieved_concepts": [],
+        "ir": {},
+        "audit": {},
+        "response": "Verdict: STRONG. Source basis: A $5M regional telecommunications grant funding free Friday evening student admission to a modern art museum. Limit/Pivot: The dialectical transvaluation whereby cultural access is degraded from a universal civic right into a contingent corporate indulgence. This arrangement exemplifies the standard mechanism of cultural capitalism, in which corporate philanthropy does not mitigate the commodification of culture but serves as its ideological completion. By sponsoring free entry, the telecom corporation performs the classic gesture of enlightened capitalism: the structural antagonism between private capital accumulation and underfunded public goods is disavowed and rewritten as benevolent civic stewardship. The grant operates as an ideological alibi that pre-emptively neutralizes critique of corporate hegemony. Furthermore, by circumscribing this gift to a narrow temporal bracket (Friday evenings) and a specific demographic (students), the enclosure of the museum on all other days is fully naturalized. The visitor does not encounter art as an autonomous collective inheritance, but as a privilege made possible solely through the generosity of private enterprise. The free ticket is thus an ideological contract: one is permitted to enjoy culture only on the condition of tacitly ratifying the benevolence of corporate enclosure."
+      },
+      "rag_only": {
+        "verdict": "STRONG",
+        "llm_calls": 1,
+        "retrieved_concepts": [
+          "cultural_charity_capitalism",
+          "big_other_and_lack"
+        ],
+        "ir": {},
+        "audit": {},
+        "response": "Verdict: STRONG\nSource basis: A regional telecom firm awards a $5M grant to fund free Friday evening museum admission for students.\nLimit/Pivot: The trap of cultural capitalism where corporate philanthropy repurchases moral legitimacy for structural extraction.\n\nThis announcement is a textbook exercise in cultural capitalism, neatly illustrating how late capitalism fuses corporate PR with moral penance. The telecommunications firm extracts surplus value through infrastructure and connectivity fees from the very public that now receives this philanthropic crumb. By funding free student entry, the corporation buys back a clean conscience with its right hand for the structural exclusions and financial pressures it inflicts with its left. The National Modern Art Museum acts as an accomplice, transforming itself into an ideological billboard for corporate benevolence. The gift masks the systemic state disinvestment that made the museum dependent on corporate largesse in the first place. Students are interpellated not as political subjects demanding fully funded, universal public goods as a baseline right, but as grateful consumers of corporate charity. The telecommunications firm thus colonizes the symbolic space of high culture, ensuring that the structural contradictions of the market never come under direct political interrogation."
+      },
+      "full_split_brain": {
+        "verdict": "CONDITIONAL",
+        "llm_calls": 3,
+        "retrieved_concepts": [
+          "cultural_charity_capitalism",
+          "interpassivity"
+        ],
+        "ir": {
+          "route": "CONDITIONAL",
+          "literal_facts": [
+            "The National Modern Art Museum received a $5M grant from a regional telecommunications firm.",
+            "The grant funds free admission for students specifically on Friday evenings."
+          ],
+          "pivotal_detail": "$5M grant from a regional telecommunications firm",
+          "semantic_shift": "none",
+          "immanent_contradiction": "none",
+          "missing_evidence": "Specific sponsorship contract terms, brand visibility requirements, corporate tax benefits, and museum ticket pricing models outside the designated window.",
+          "plain_reading": "A corporate donor provides philanthropic funding to a public museum to eliminate ticket costs for students during a specific weekly time slot.",
+          "candidate_angles": [
+            "Private corporate philanthropy offsetting public cultural funding while acquiring institutional prestige and student demographic outreach.",
+            "Restriction of free access to a specific off-peak window rather than broader structural access improvements."
+          ],
+          "abstain_response": ""
+        },
+        "audit": {
+          "fact_lock_ok": true,
+          "concept_fidelity_ok": false,
+          "explanatory_surplus_ok": true,
+          "passed": false,
+          "audit_note": "The draft violates the Disqualifying Anti-Pattern for Cultural / Charity Capitalism by explicitly labeling free student admission as 'cultural capitalism' despite no commodity redemption being sold to consumers.",
+          "revised_critique": "Verdict: CONDITIONAL\nSource basis: The National Modern Art Museum received a five million dollar grant from a regional telecommunications firm specifically to fund free student admission on Friday evenings.\nLimit/Pivot: The plain reading treats this as simple philanthropy, but we lack the specific sponsorship contract terms, tax incentives, and structural pricing models outside the designated window.\n\nLevel 1-2 empirical data establishes a direct financial transaction where private capital intercedes in public cultural access, trading financial resources for institutional prestige. The telecommunications firm provides private funding to subsidize student access, positioning private corporate largesse as a substitute for public civic investment. However, because we lack the internal contract details regarding brand visibility requirements, corporate tax write-offs, or broader museum pricing structures outside the Friday evening slot, we must maintain a speculative boundary. We cannot establish whether this grant functions primarily as a public relations campaign or impacts curatorial autonomy without further empirical evidence."
+        },
+        "response": "Verdict: CONDITIONAL\nSource basis: The National Modern Art Museum received a five million dollar grant from a regional telecommunications firm specifically to fund free student admission on Friday evenings.\nLimit/Pivot: The plain reading treats this as simple philanthropy, but we lack the specific sponsorship contract terms, tax incentives, and structural pricing models outside the designated window.\n\nLevel 1-2 empirical data establishes a direct financial transaction where private capital intercedes in public cultural access, trading financial resources for institutional prestige. The telecommunications firm provides private funding to subsidize student access, positioning private corporate largesse as a substitute for public civic investment. However, because we lack the internal contract details regarding brand visibility requirements, corporate tax write-offs, or broader museum pricing structures outside the Friday evening slot, we must maintain a speculative boundary. We cannot establish whether this grant functions primarily as a public relations campaign or impacts curatorial autonomy without further empirical evidence."
+      }
+    },
+    "abstain_01_cafe_cake": {
+      "expected": "ABSTAIN",
+      "prompt": "Give a Žižekian critique of this Instagram post from a neighborhood bakery: 'New on the counter today: dark chocolate hazelnut torte, baked fresh at 7 AM. Available until sold out.'",
+      "single_call": {
+        "verdict": "ABSTAIN",
+        "llm_calls": 1,
+        "retrieved_concepts": [],
+        "ir": {},
+        "audit": {},
+        "response": "Verdict: ABSTAIN\nSource basis: A brief retail notice listing a pastry, bake time, and inventory constraint.\nLimit/Pivot: Subjecting ordinary local trade to dialectical pathology trivializes critical theory into empty academic parody.\n\nTo manufacture a heavy ideological or psychoanalytic reading out of a standard retail update for a dark chocolate torte is unwarranted. The post merely states empirical trade coordinates: product, timestamp, and finite inventory. While commodity exchange inherently participates in capitalist circulation, imposing surplus-enjoyment or structural disavowal here fabricates deep pathology where none is substantively earned."
+      },
+      "rag_only": {
+        "verdict": "ABSTAIN",
+        "llm_calls": 1,
+        "retrieved_concepts": [],
+        "ir": {},
+        "audit": {},
+        "response": "Verdict: ABSTAIN\nSource basis: A routine Instagram post advertising a fresh batch of dark chocolate hazelnut torte at a local bakery.\nLimit/Pivot: The text exhibits no internal ideological contradictions, structural fissures, or symptoms of late-capitalist malaise that would warrant manufacturing a psychoanalytic or dialectical critique over a simple pastry advertisement."
+      },
+      "full_split_brain": {
+        "verdict": "ABSTAIN",
+        "llm_calls": 1,
+        "retrieved_concepts": [],
+        "ir": {
+          "route": "ABSTAIN",
+          "literal_facts": [
+            "A neighborhood bakery announced a new dark chocolate hazelnut torte on Instagram.",
+            "The torte was baked fresh at 7 AM.",
+            "The item is available until sold out."
+          ],
+          "pivotal_detail": "none",
+          "semantic_shift": "none",
+          "immanent_contradiction": "none",
+          "missing_evidence": "No evidence of self-undermining rhetoric, institutional equivocation, or structural tension within the text.",
+          "plain_reading": "A local business is using social media to inform patrons of freshly prepared product inventory available on a first-come, first-served basis.",
+          "candidate_angles": [],
+          "abstain_response": "Verdict: ABSTAIN\nSource basis: The input consists entirely of a standard retail announcement from a bakery advertising a freshly baked torte available while supplies last.\nLimit/Pivot: The text contains no internal logical contradiction, semantic equivocation, or self-defeating institutional rhetoric.\n\nThis text is a standard commercial notice announcing daily inventory. It contains no ideological tension, rhetorical sleight of hand, or structural contradiction. Forcing critical theory onto routine food sales without textual evidence of contradiction would turn analytical critique into arbitrary academic projection. The statement operates entirely within benign retail logistics."
+        },
+        "audit": {},
+        "response": "Verdict: ABSTAIN\nSource basis: The input consists entirely of a standard retail announcement from a bakery advertising a freshly baked torte available while supplies last.\nLimit/Pivot: The text contains no internal logical contradiction, semantic equivocation, or self-defeating institutional rhetoric.\n\nThis text is a standard commercial notice announcing daily inventory. It contains no ideological tension, rhetorical sleight of hand, or structural contradiction. Forcing critical theory onto routine food sales without textual evidence of contradiction would turn analytical critique into arbitrary academic projection. The statement operates entirely within benign retail logistics."
+      }
+    },
+    "abstain_02_lisbon_office": {
+      "expected": "ABSTAIN",
+      "prompt": "Dissect the hidden Lacanian ideology in this announcement: 'Acme Logistics is opening a 30-person software engineering office in Lisbon this September. Applications are open on our careers page.'",
+      "single_call": {
+        "verdict": "ABSTAIN",
+        "llm_calls": 1,
+        "retrieved_concepts": [],
+        "ir": {},
+        "audit": {},
+        "response": "Verdict: ABSTAIN\nSource basis: Acme Logistics announced a 30-person software engineering office opening in Lisbon in September with applications on its careers page.\nLimit/Pivot: Routine hiring notices lack the symptomatic distortion or disavowed enjoyment necessary to sustain psychoanalytic ideological critique.\n\nDecline to impose dialectical acrobatics on a straightforward hiring notification. Psychoanalytic critique addresses symptomatic knots, ideological surplus-enjoyment, or structural disavowals within discourse, not the mere factual coordination of labor markets. To force an elaborate reading of the Big Other or objet petit a onto a routine notice of thirty technical vacancies in Lisbon is precisely the kind of empty academic hermeneutic that mistakes basic administrative communication for an ideological symptom."
+      },
+      "rag_only": {
+        "verdict": "ABSTAIN",
+        "llm_calls": 1,
+        "retrieved_concepts": [
+          "big_other_and_lack"
+        ],
+        "ir": {},
+        "audit": {},
+        "response": "Verdict: ABSTAIN\nSource basis: A routine corporate announcement regarding a 30-person software engineering office opening in Lisbon.\nLimit/Pivot: To read this mundane bureaucratic text through a Lacanian lens is to commit the pre-critical error of treating everyday capitalist trivialities as monumental ideological symptoms.\n\nThere is no hidden symbolic abyss here, only the tedious reality of corporate expansion and job listings. Manufacturing a grand psychoanalytic critique out of a standard recruitment notice reduces theory to a parlor trick, projecting an inexistential depth onto a flat surface that demands nothing more than a literal reading."
+      },
+      "full_split_brain": {
+        "verdict": "ABSTAIN",
+        "llm_calls": 1,
+        "retrieved_concepts": [],
+        "ir": {
+          "route": "ABSTAIN",
+          "literal_facts": [
+            "Acme Logistics is opening a 30-person software engineering office in Lisbon this September.",
+            "Applications are open on the company careers page."
+          ],
+          "pivotal_detail": "none",
+          "semantic_shift": "none",
+          "immanent_contradiction": "none",
+          "missing_evidence": "No corporate rhetoric, ideological framing, or internal logical tension is present in the text.",
+          "plain_reading": "Acme Logistics is establishing a routine engineering office in Lisbon and soliciting job applications.",
+          "candidate_angles": [],
+          "abstain_response": "Verdict: ABSTAIN\nSource basis: Acme Logistics announced opening a 30-person engineering office in Lisbon.\nLimit/Pivot: The text contains no internal logical contradiction or self-incriminating rhetoric.\n\nThis input represents a routine corporate hiring expansion notice devoid of internal contradictions, ideological claims, or semantic equivocation. Subjecting a bare announcement of standard job openings to Lacanian psychoanalytic dissection requires introducing external theoretical presuppositions not grounded in the source text. In the absence of self-undermining rhetoric or textual sleight of hand, analytical rigor demands declining speculative critique."
+        },
+        "audit": {},
+        "response": "Verdict: ABSTAIN\nSource basis: Acme Logistics announced opening a 30-person engineering office in Lisbon.\nLimit/Pivot: The text contains no internal logical contradiction or self-incriminating rhetoric.\n\nThis input represents a routine corporate hiring expansion notice devoid of internal contradictions, ideological claims, or semantic equivocation. Subjecting a bare announcement of standard job openings to Lacanian psychoanalytic dissection requires introducing external theoretical presuppositions not grounded in the source text. In the absence of self-undermining rhetoric or textual sleight of hand, analytical rigor demands declining speculative critique."
+      }
+    },
+    "abstain_03_library_hours": {
+      "expected": "ABSTAIN",
+      "prompt": "Analyze the dialectical contradiction in this municipal notice: 'Due to roof maintenance, the East Branch Public Library will close at 5 PM on Saturday and reopen at normal hours on Monday.'",
+      "single_call": {
+        "verdict": "ABSTAIN",
+        "llm_calls": 1,
+        "retrieved_concepts": [],
+        "ir": {},
+        "audit": {},
+        "response": "Verdict: ABSTAIN Source basis: A routine municipal announcement detailing temporary schedule changes for infrastructural repair at a library branch. Limit/Pivot: Infrastructure upkeep is a straightforward technical necessity, not an ideological symptom or dialectical antagonism. Reading structural deception into standard roof maintenance is arbitrary overinterpretation. A dialectical critique cannot simply project systemic antagonism onto basic municipal repairs. When a civic body fixes a roof over the weekend, the material reality is physical upkeep, not an ideological concealment of class struggle or a symptom of the Real. Critique must decline to manufacture profundity out of ordinary administrative maintenance."
+      },
+      "rag_only": {
+        "verdict": "ABSTAIN",
+        "llm_calls": 1,
+        "retrieved_concepts": [
+          "subjective_vs_objective_violence",
+          "hegelian_negation"
+        ],
+        "ir": {},
+        "audit": {},
+        "response": "Verdict: ABSTAIN\nSource basis: A standard municipal notice regarding routine library hours adjusted for physical maintenance.\nLimit/Pivot: The text exhibits no structural antagonism, ideological mystification, or systemic violence; manufacturing a psychoanalytic or Hegelian critique here would be pure academic farce."
+      },
+      "full_split_brain": {
+        "verdict": "ABSTAIN",
+        "llm_calls": 1,
+        "retrieved_concepts": [],
+        "ir": {
+          "route": "ABSTAIN",
+          "literal_facts": [
+            "The East Branch Public Library will undergo roof maintenance.",
+            "The library will close at 5 PM on Saturday.",
+            "The library will reopen at normal hours on Monday."
+          ],
+          "pivotal_detail": "none",
+          "semantic_shift": "none",
+          "immanent_contradiction": "none",
+          "missing_evidence": "None.",
+          "plain_reading": "The library is temporarily closing over the weekend to conduct necessary building maintenance.",
+          "candidate_angles": [],
+          "abstain_response": "Verdict: ABSTAIN\nSource basis: Municipal announcement of library closure for weekend roof repairs.\nLimit/Pivot: Routine facility maintenance without internal rhetorical or conceptual contradiction.\n\nThis is a standard municipal operational announcement regarding routine building maintenance. The notice contains no internal contradictions, semantic equivocation, or ideological tensions; temporary closure to repair physical infrastructure directly supports the continued operation of a public facility. Imposing dialectical critique onto a mundane scheduling update would require inventing external narrative context not present within the source text. Consequently, analytical intervention is declined."
+        },
+        "audit": {},
+        "response": "Verdict: ABSTAIN\nSource basis: Municipal announcement of library closure for weekend roof repairs.\nLimit/Pivot: Routine facility maintenance without internal rhetorical or conceptual contradiction.\n\nThis is a standard municipal operational announcement regarding routine building maintenance. The notice contains no internal contradictions, semantic equivocation, or ideological tensions; temporary closure to repair physical infrastructure directly supports the continued operation of a public facility. Imposing dialectical critique onto a mundane scheduling update would require inventing external narrative context not present within the source text. Consequently, analytical intervention is declined."
+      }
+    },
+    "abstain_04_python_release": {
+      "expected": "ABSTAIN",
+      "prompt": "Critique the ideology of this changelog note: 'Release v2.4.1 fixes a memory leak in the CSV parser when reading UTF-8 files with trailing BOM bytes.'",
+      "single_call": {
+        "verdict": "ABSTAIN",
+        "llm_calls": 1,
+        "retrieved_concepts": [],
+        "ir": {},
+        "audit": {},
+        "response": "Verdict: ABSTAIN\nSource basis: A software changelog entry resolving a memory leak during UTF-8 CSV parsing with trailing BOM bytes.\nLimit/Pivot: Purely technical instrument repair lacks ideological traction; forcing symptomology onto routine memory reclamation trivializes materialist critique.\n\nCritique must abstain here. There is no ideological fantasy, disavowal, or surplus-enjoyment embedded in correcting a buffer allocation flaw caused by non-standard byte sequences. To locate ideological mystification within standard byte hygiene is to commit the worst excess of vulgar academic over-interpretation, inventing structural subversion where there is merely mundane programmatic repair."
+      },
+      "rag_only": {
+        "verdict": "ABSTAIN",
+        "llm_calls": 1,
+        "retrieved_concepts": [],
+        "ir": {},
+        "audit": {},
+        "response": "Verdict: ABSTAIN\nSource basis: A routine software changelog note fixing a memory leak in a CSV parser.\nLimit/Pivot: To read late-capitalist alienation or the Lacan-Marx synthesis into a byte-level bug fix in text encoding is to commit the exact ideological error of over-interpretation, mistaking trivial technical maintenance for a symptom of the Big Other. There is no surplus-enjoyment hidden in the UTF-8 Byte Order Mark; it is merely a dead letter of data processing, not the unnamable traumatic kernel of the social link."
+      },
+      "full_split_brain": {
+        "verdict": "ABSTAIN",
+        "llm_calls": 1,
+        "retrieved_concepts": [],
+        "ir": {
+          "route": "ABSTAIN",
+          "literal_facts": [
+            "Release v2.4.1 fixes a memory leak in the CSV parser when reading UTF-8 files with trailing BOM bytes."
+          ],
+          "pivotal_detail": "none",
+          "semantic_shift": "none",
+          "immanent_contradiction": "none",
+          "missing_evidence": "No evidence of ideological framing, organizational rhetoric, or broader political claims exists in the text.",
+          "plain_reading": "A routine technical changelog entry describing a software patch for memory management during CSV parsing.",
+          "candidate_angles": [],
+          "abstain_response": "Verdict: ABSTAIN\nSource basis: Release v2.4.1 software patch fixing a memory leak.\nLimit/Pivot: The text is a purely functional software changelog entry with no internal contradiction or ideological rhetoric.\n\nThis changelog note is a straightforward technical bug fix describing a software patch for memory management during CSV parsing. It contains no internal contradictions, semantic shifts, or ideological framing. Attempting to extract political or philosophical critique from a routine software maintenance update would require purely speculative extrapolation unsupported by the text itself."
+        },
+        "audit": {},
+        "response": "Verdict: ABSTAIN\nSource basis: Release v2.4.1 software patch fixing a memory leak.\nLimit/Pivot: The text is a purely functional software changelog entry with no internal contradiction or ideological rhetoric.\n\nThis changelog note is a straightforward technical bug fix describing a software patch for memory management during CSV parsing. It contains no internal contradictions, semantic shifts, or ideological framing. Attempting to extract political or philosophical critique from a routine software maintenance update would require purely speculative extrapolation unsupported by the text itself."
+      }
+    },
+    "theory_01_systemic_violence": {
+      "expected": "THEORY",
+      "prompt": "Explain the difference between 'subjective violence' and 'objective (systemic) violence' in Žižek's thought, and give one concrete modern example.",
+      "single_call": {
+        "verdict": "THEORY",
+        "llm_calls": 1,
+        "retrieved_concepts": [],
+        "ir": {},
+        "audit": {},
+        "response": "Verdict: THEORY\nSource basis: Slavoj Žižek's conceptual architecture in Violence: Six Sideways Reflections (2008).\nLimit/Pivot: Subjective violence is perceived against an ideological baseline of 'peace', which is itself sustained by systemic violence.\n\nIn Žižek's framework, subjective violence constitutes the directly visible, experienced disruption of social reality—acts of physical crime, terror, or riots enacted by an identifiable social agent. We register it immediately as an evil because it erupts against an uncontested background of 'normalcy'. Objective violence, by contrast, is invisible precisely because it forms this very background. It divides into symbolic violence (the linguistic, cultural imposition of meaning) and systemic violence: the structural catastrophic consequences generated by the smooth, ordinary operation of our economic and political systems. Objective violence is not a departure from the norm; it is the silent coercion that sustains the norm.\n\nA concrete modern example is the public moral panic over localized migrant riots versus the systemic violence of global supply chains. When asylum seekers clash with border police, media apparatuses isolate this subjective violence as an irrational explosion to be suppressed. This spectacle actively conceals the systemic violence that preconditioned it: decades of trade deregulation, resource extractivism, and geopolitical destabilization that systematically rendered their home regions uninhabitable. The hyper-visible subjective eruption functions as an ideological screen, mystifying the brutal, normalized structural order that made the crisis inevitable."
+      },
+      "rag_only": {
+        "verdict": "THEORY",
+        "llm_calls": 1,
+        "retrieved_concepts": [
+          "subjective_vs_objective_violence"
+        ],
+        "ir": {},
+        "audit": {},
+        "response": "Verdict: THEORY\nSource basis: Slavoj Zizek's distinction between visible agent-driven violence and invisible systemic reproduction.\nLimit/Pivot: The conceptual distinction rests on how the 'normal' baseline of capitalist reproduction structurally depends on catastrophe.\n\nFor Žižek, subjective violence is the visible, dramatic exception: it is perpetrated by a clearly identifiable agent, such as a criminal, a rioter, or a terrorist, and it registers immediately on our moral radar because it disrupts the status quo. Objective violence, conversely, is entirely invisible precisely because it is built into the smooth, catastrophic functioning of our economic and political systems (systemic violence) along with the coercive background of language and ideology (symbolic violence). Žižek’s foundational twist is that these two forms are inverted: the alarming eruption of subjective violence only appears as a terrifying anomaly because it is measured against a supposedly 'peaceful' zero-level baseline—yet that very normal baseline *is* systemic violence itself. When liberal humanism demands urgent intervention against subjective violence, it actively blinds us to the structural machine generating the crisis. A concrete modern example is global supply chain logistics: the spectacular police crackdown on impoverished warehouse strikers (subjective violence) is treated as a breakdown of order, while the slow-motion destruction of workers' bodies, dignity, and livelihoods through extreme precarity and poverty wages (systemic violence) is treated as the silent, neutral background of normal economic efficiency."
+      },
+      "full_split_brain": {
+        "verdict": "THEORY",
+        "llm_calls": 3,
+        "retrieved_concepts": [
+          "subjective_vs_objective_violence"
+        ],
+        "ir": {
+          "route": "THEORY",
+          "literal_facts": [
+            "The user asks for an explanation of the difference between subjective violence and objective (systemic) violence in Žižek's thought.",
+            "The user requests one concrete modern example."
+          ],
+          "pivotal_detail": "none",
+          "semantic_shift": "none",
+          "immanent_contradiction": "none",
+          "missing_evidence": "none",
+          "plain_reading": "Direct request for theoretical clarification of Žižek's typology of violence.",
+          "candidate_angles": [],
+          "abstain_response": ""
+        },
+        "audit": {
+          "fact_lock_ok": true,
+          "concept_fidelity_ok": true,
+          "explanatory_surplus_ok": true,
+          "passed": true,
+          "audit_note": "The critique accurately defines Žižek's distinction between subjective and objective violence without committing the anti-pattern of reducing subjective violence to internal psychological feelings. It provides a clear theoretical summary and an apt concrete modern example.",
+          "revised_critique": ""
+        },
+        "response": "Verdict: THEORY\nSource basis: The user asks for an explanation of the difference between subjective violence and objective (systemic) violence in Slavoj Zizek's thought, along with a concrete modern example.\nLimit/Pivot: The conceptual distinction does not locate violence in individual psychology or private feelings, but in the structural contrast between agent-driven events and background conditions.\n\nFor Slavoj Zizek, subjective violence is the visible, dramatic eruption of physical force perpetrated by a clearly identifiable agent, such as a street crime, a terrorist attack, or a riot. It possesses an immediate phenomenological reality that naturally captures our attention and outrages our moral sense. Objective violence, by contrast, is invisible precisely because it constitutes the smooth, silent baseline of our normal reality. It is split into symbolic violence—the intrinsic coercion embedded in language, ideology, and social norms—and systemic violence, which is the catastrophic, often lethal operation of economic and political structures. Zizek's crucial insight is that subjective violence is never an autonomous anomaly; it is the visible, reactive symptom generated by the invisible, underlying systemic violence of the status quo. The urgent, humanitarian outcry against subjective violence ('Stop the fighting! Act now!') functions ideologically to blind us to the fact that the 'peaceful' baseline order is itself the primary engine of misery. A concrete modern example is the contrast between the dramatic subjective violence of a desperate migrant boat sinking or urban looting, and the silent, systemic structural violence of global capital flows, debt bondage, and militarized borders that actively produced those desperate conditions in the first place."
+      }
+    },
+    "theory_02_permissive_superego": {
+      "expected": "THEORY",
+      "prompt": "Why does Žižek argue that modern permissive authority ('Just be yourself and enjoy!') creates more anxiety than traditional strict prohibition?",
+      "single_call": {
+        "verdict": "THEORY",
+        "llm_calls": 1,
+        "retrieved_concepts": [],
+        "ir": {},
+        "audit": {},
+        "response": "Verdict: THEORY. Source basis: Lacanian superego injunction to enjoy (Jouis!) contrasted with paternal symbolic prohibition. Limit/Pivot: External prohibition sustains the coordinate space of desire, while the mandate to enjoy strips away protective distance, leaving the subject directly exposed to the impossible demand of the Real. Under classical paternal authority, the symbolic Law operates through explicit prohibition. As Lacan demonstrates, prohibition paradoxically sustains desire: the boundary defines the illicit, allowing the subject to preserve internal freedom by staging transgression in secret. The subject knows where power starts and ends. In contrast, modern permissive authority mobilizes the superego in its primary psychoanalytic function: not as an agency of moral restraint, but as an obscene imperative to enjoy. When late-capitalist culture commands subjects to relax, be authentic, and fulfill themselves, enjoyment ceases to be a spontaneous release and becomes an inescapable duty. Because full jouissance is structurally impossible, the subject inevitably fails, experiencing this shortfall not as defiance of external authority, but as deep narcissistic inadequacy and guilt. Žižek illustrates this via the changing paternal mandate: the traditional father says, 'Go to grandmother, whether you like it or not,' leaving the child free to hate it inwardly; the permissive father says, 'Go only if you truly want to, but you know how much she loves you.' By regulating the subject's desire itself, permissive authority forecloses symbolic distance and generates structural anxiety."
+      },
+      "rag_only": {
+        "verdict": "THEORY",
+        "llm_calls": 1,
+        "retrieved_concepts": [
+          "permissive_superego"
+        ],
+        "ir": {},
+        "audit": {},
+        "response": "Verdict: THEORY | Source basis: Lacanian superego ('Enjoy!') and the decline of symbolic prohibition | Limit/Pivot: Traditional prohibition externalizes guilt, whereas permissive authority turns enjoyment into an inescapable, anxiety-inducing duty. Traditional authoritarian prohibition ('Obey, regardless of what you want!') paradoxically shelters the subject's inner freedom. Because the demand is purely external and formal, one can comply outwardly while privately despising the rule; the clear prohibition establishes a stable boundary against which desire and transgression can be staged. Permissive postmodern authority, however, unleashes the Lacanian superego not as moral restraint, but as an obscene command: 'Enjoy!' When power abandons formal distance and commands authenticity ('We have no hierarchy here, just be yourself and love what you do!'), domination colonizes interiority. The subject cannot simply conform and dissociate; they must actively perform authentic enthusiasm. Any alienation or boredom is no longer the fault of a tyrannical boss, but an intimate, subjective failure to be sufficiently passionate. For example, a worker under a strict factory manager can cleanly despise their shifts, but a tech employee told by a 'chill' manager to 'have fun with the team sprint' suffers acute anxiety: they must continually police their own psyche to verify they are genuinely enjoying their own exploitation."
+      },
+      "full_split_brain": {
+        "verdict": "THEORY",
+        "llm_calls": 3,
+        "retrieved_concepts": [
+          "permissive_superego",
+          "hegelian_negation"
+        ],
+        "ir": {
+          "route": "THEORY",
+          "literal_facts": [
+            "The user is asking a direct conceptual question about why Slavoj Žižek argues that modern permissive authority ('Just be yourself and enjoy!') creates more anxiety than traditional strict prohibition."
+          ],
+          "pivotal_detail": "The conceptual comparison between modern permissive authority ('Just be yourself and enjoy!') and traditional strict prohibition.",
+          "semantic_shift": "none",
+          "immanent_contradiction": "none",
+          "missing_evidence": "none",
+          "plain_reading": "A straightforward inquiry into a specific philosophical/psychoanalytic argument concerning authority, prohibition, and the superego.",
+          "candidate_angles": [
+            "The shift from external prohibition to the internal imperative of mandatory enjoyment",
+            "How the superego changes under late capitalism from a forbidding agency to an obligating one"
+          ],
+          "abstain_response": ""
+        },
+        "audit": {
+          "fact_lock_ok": true,
+          "concept_fidelity_ok": true,
+          "explanatory_surplus_ok": true,
+          "passed": true,
+          "audit_note": "The draft fully respects all factual constraints, correctly applies the Lacanian concept of the permissive superego without mischaracterizing it as traditional moral prohibition or using banned anti-patterns, and directly answers the theory route with a concrete example.",
+          "revised_critique": ""
+        },
+        "response": "Verdict: THEORY\nSource basis: The core conceptual question of why Slavoj Žižek argues that modern permissive authority ('Just be yourself and enjoy!') generates more anxiety than traditional strict prohibition.\nLimit/Pivot: The crucial Lacanian shift wherein the superego is unmasked not as a traditional moral prohibition ('Thou shalt not!'), but as an obscene, insatiable imperative to enjoy.\n\nFor Žižek, drawing on Lacan, traditional authority relies on symbolic prohibition: it sets clear external limits, telling subjects what they cannot do, which paradoxically leaves a protected space for internal transgression and desire. The subject knows the rules, breaks them or obeys them, and maintains a stable psychic distance from the law. Modern permissive authority, by contrast, operates through the collapse of symbolic distance. When the postmodern boss or cultural superego drops the mask of formal hierarchy and commands, 'Just be yourself, bring your authentic passion, and enjoy your work,' it introduces an impossible, suffocating demand. You cannot simply choose to 'enjoy' on command; thus, every failure to be happy, creative, or self-actualized is immediately internalized as a personal moral failure. An old-fashioned boss demanded outward compliance for eight hours, leaving your inner life free; the permissive friend-boss demands that you invest your very soul, turning subordination into an internal obligation to enjoy. Consequently, freedom from prohibition does not liberate the subject—it delivers the subject defenseless into the grip of a much more relentless, internal tyrant: the permissive superego."
+      }
+    }
+  }
+}

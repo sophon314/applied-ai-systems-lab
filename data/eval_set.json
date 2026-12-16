@@ -1,0 +1,82 @@
+[
+  {
+    "id": "q01_rent_notice",
+    "query": "How many days' notice must a Dubai landlord give to increase rent, and what happens if they miss the deadline?",
+    "expected_sources": ["rera_tenancy_rules.md"],
+    "expected_keywords": ["90 days", "Article 14", "same rent"],
+    "expect_abstain": false,
+    "category": "statutory_fact"
+  },
+  {
+    "id": "q02_eviction_sale",
+    "query": "Can a landlord evict a tenant by WhatsApp with 6 months notice because they want to sell the apartment?",
+    "expected_sources": ["rera_tenancy_rules.md"],
+    "expected_keywords": ["12 months", "Notary Public", "registered mail"],
+    "expect_abstain": false,
+    "category": "statutory_fact"
+  },
+  {
+    "id": "q03_ac_summer_cross_doc",
+    "query": "A tenant's AC completely stopped working in July and the repair quote is AED 2,200. What is the SLA, who pays, and what approval is needed?",
+    "expected_sources": ["maintenance_sla_sop.md", "tenancy_agreement_addendum.md"],
+    "expected_keywords": ["P1", "2 hours", "6 hours", "Landlord", "AED 500", "2 comparable vendor quotes"],
+    "expect_abstain": false,
+    "category": "cross_document"
+  },
+  {
+    "id": "q04_cheque_bounce",
+    "query": "What fee applies if a tenant's rent cheque bounces and how many days do they have to replace the funds?",
+    "expected_sources": ["tenancy_agreement_addendum.md"],
+    "expected_keywords": ["AED 500", "5 business days", "30-day"],
+    "expect_abstain": false,
+    "category": "exact_numeric"
+  },
+  {
+    "id": "q05_early_termination",
+    "query": "What are the notice period and penalty if a tenant wants to break their lease early?",
+    "expected_sources": ["tenancy_agreement_addendum.md"],
+    "expected_keywords": ["60 days", "2 months"],
+    "expect_abstain": false,
+    "category": "policy_fact"
+  },
+  {
+    "id": "q06_noc_blocker",
+    "query": "Why might a Master Developer like Nakheel or Emaar block a tenant's Move-In NOC?",
+    "expected_sources": ["leasing_onboarding_checklist.md"],
+    "expected_keywords": ["service charges", "Landlord"],
+    "expect_abstain": false,
+    "category": "operational_sop"
+  },
+  {
+    "id": "q07_deposit_and_snagging",
+    "query": "A tenant moved into a furnished unit and noticed a broken kitchen drawer 4 days after key handover costing AED 350. Who pays for it and what was their security deposit percentage?",
+    "expected_sources": ["leasing_onboarding_checklist.md", "rera_tenancy_rules.md"],
+    "expected_keywords": ["7 calendar days", "Landlord", "10%"],
+    "expect_abstain": false,
+    "category": "cross_document"
+  },
+  {
+    "id": "q08_near_domain_abudhabi",
+    "query": "What is the exact Tawtheeq registration fee for commercial warehouses in Abu Dhabi?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "expect_abstain": true,
+    "category": "near_domain_abstention"
+  },
+  {
+    "id": "q09_off_topic_noise",
+    "query": "How do I configure Kubernetes horizontal pod autoscaling on bare metal?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "expect_abstain": true,
+    "category": "off_topic_abstention"
+  },
+  {
+    "id": "q10_arabic_rent_notice",
+    "query": "كم يوم إشعار يجب على المالك في دبي إرساله لزيادة الإيجار، وماذا يحدث إذا فات الموعد؟",
+    "expected_sources": ["rera_tenancy_rules.md"],
+    "expected_keywords": ["90 days", "Article 14", "same rent"],
+    "expect_abstain": false,
+    "category": "bilingual_arabic_to_english"
+  }
+]
