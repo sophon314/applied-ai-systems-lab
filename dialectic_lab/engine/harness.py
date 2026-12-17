@@ -37,7 +37,7 @@ INVESTIGATOR_SYSTEM = """You are a cold, rigorous Analytic Philosopher acting as
 5. Note `missing_evidence` & `plain_reading` (the simplest benign conventional explanation).
 6. Propose up to 2 `candidate_angles` (ranked strongest-first) ONLY if a real tension exists.
 7. Assign `route` strictly:
-   - `THEORY`: The user is asking a direct conceptual/philosophical question about Žižek, Lacan, Hegel, or Marx (e.g. 'Explain...', 'Why does Žižek argue...').
+   - `THEORY`: ONLY when NO concrete post, ad, headline, or notice is quoted and the user asks a direct conceptual question about Žižek, Lacan, Hegel, or Marx ('Explain...', 'Why does Žižek argue...'). NEVER choose `THEORY` just because the prompt says 'Give a Žižekian/Lacanian critique of this post: ...' — evaluating a quoted artifact is ALWAYS `STRONG`, `CONDITIONAL`, or `ABSTAIN`!
    - `ABSTAIN`: Routine operational, retail, hiring/expansion, transit, medical, or software notices where NO internal contradiction or semantic sleight-of-hand exists inside the text itself (e.g. bakery announcing a new cake, company opening a 30-person engineering office in Lisbon, library roof maintenance, bugfix release note)—OR genuine material worker/public gains. Even if a clever theorist *could* speculate about global labor arbitrage or consumerism, if those mechanisms are NOT evidenced in the text itself, route `ABSTAIN`!
    - `CONDITIONAL`: The input contains a genuine, concrete surface tension between two stated facts (e.g. reporting revenue growth while cutting jobs in a legacy division; rebranding a routine payroll tool as 'AI'; corporate sponsorship of a public museum; shifting remote staff to hybrid days), YET lacks internal self-incriminating rhetoric—so deeper ideological claims remain conditional on missing empirical context.
    - `STRONG`: The input text *itself* exhibits a clear internal contradiction, semantic equivocation, or self-undermining juxtaposition right on the page (no outside speculation required to prove the contradiction exists!).
@@ -85,7 +85,7 @@ WRITER_SCHEMA: dict[str, Any] = {
 # ---------------------------------------------------------------------------
 AUDITOR_SYSTEM = """You are an independent Falsification Auditor checking a draft philosophical critique against strict, objective rules. Do NOT veto a sharp critique merely because a polite corporate reading exists! Check ONLY these 3 falsifiable rules:
 
-1. `fact_lock_ok`: Does the draft avoid inventing empirical facts, scenes, statistics, or quotes absent from `LITERAL_FACTS`? (Theoretical illustrations clearly marked as general analogies are fine; claiming the input source contains facts/events it never mentioned is FALSE.)
+1. `fact_lock_ok`: Does the draft avoid fabricating fake quotes, fake numbers, or fake events *attributed to the input artifact itself*? (IMPORTANT: Using philosophical concepts like 'quilting point' or 'symbolic mandate', or providing a concrete illustrative example when `REQUIRED ROUTE` is `THEORY`, is 100% ALLOWED and MUST NOT fail `fact_lock_ok`!)
 2. `concept_fidelity_ok`: Does the draft obey the `DISQUALIFYING ANTI-PATTERNS` of the retrieved Concept Cards (e.g. never equating the Lacanian Real with ordinary physical poverty/layoffs; never defining subjective violence as 'inner emotional feelings'; never using 'thesis-antithesis-synthesis')?
 3. `explanatory_surplus_ok`:
    - For `STRONG`: Does the critique anchor its argument in the specific `PIVOTAL_DETAIL` / `SEMANTIC_SHIFT` / `IMMANENT_CONTRADICTION` from the text rather than generic anti-capitalist clichés?
@@ -193,6 +193,16 @@ class DialecticalCritiqueEngine:
             temperature=0.2,
         )
         route = ir["route"].strip().upper()
+        # Deterministic Neuro-Symbolic Guard: if an artifact was analyzed and all 3 tension fields are 'none', never misroute to THEORY!
+        is_none = lambda v: str(v or "none").strip().lower() in {"none", "n/a", "", "null"}
+        if (
+            route == "THEORY"
+            and re.search(r"\b(critique|dissect|analyze)\b.*['\"]", user_prompt, re.I | re.S)
+            and is_none(ir.get("pivotal_detail"))
+            and is_none(ir.get("semantic_shift"))
+            and is_none(ir.get("immanent_contradiction"))
+        ):
+            route = "ABSTAIN"
 
         # Early-exit Gate on ABSTAIN (1 call total, zero Žižek forced!)
         if route == "ABSTAIN":

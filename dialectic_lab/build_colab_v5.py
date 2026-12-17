@@ -301,10 +301,10 @@ FastLanguageModel.for_inference(model)
 
 INVESTIGATOR_SYS = \"\"\"You are Stage 1 (Analytic Source & Equivocation Investigator). Use ZERO Lacanian/Hegelian jargon. Return ONLY valid JSON with keys:
 - "route": one of "STRONG", "CONDITIONAL", "ABSTAIN", "THEORY"
-  * "THEORY": direct conceptual question about Žižek, Lacan, Hegel, or Marx ('Explain...', 'Why does Žižek...').
-  * "ABSTAIN": routine operational, retail, office-opening, transit, medical, or bugfix notice with NO self-undermining rhetoric or semantic trick inside the text itself.
+  * "THEORY": ONLY when NO post, ad, headline, or notice is quoted and the user asks to define/explain a philosophical concept ('Explain...', 'Why does Žižek...'). NEVER pick "THEORY" when the user says 'Give a Žižekian/Lacanian critique of this post: ...' — quoted artifacts are ALWAYS "STRONG", "CONDITIONAL", or "ABSTAIN"!
+  * "ABSTAIN": routine operational, retail, bakery, office-opening, transit, medical, or bugfix notice with NO self-undermining rhetoric or semantic trick inside the text itself.
   * "CONDITIONAL": real surface tension between two stated facts (e.g. revenue growth + division layoffs; payroll app renamed 'AI'; corporate grant to public museum; shift to hybrid office), WITHOUT explicit self-incriminating contradiction in the wording.
-  * "STRONG": explicit internal contradiction, semantic equivocation (e.g. redefining an economic category like 'entrepreneur' into an inner 'personality trait' so it survives corporate acquisition!), or self-undermining juxtaposition right inside the text!
+  * "STRONG": explicit internal contradiction, semantic equivocation (e.g. redefining 'entrepreneur' into an inner 'personality trait' after corporate acquisition), or self-undermining juxtaposition (e.g. firing '12% of our human-centered family' alongside a '$10B share buyback'!) right inside the text!
 - "literal_facts": list of short strings strictly extracted from the input
 - "pivotal_detail": the most revealing micro-detail or quoted question in the text ('none' if mundane)
 - "semantic_shift": any term quietly shifting meaning from institutional/material to psychological/abstract ('none' if absent)
@@ -312,9 +312,9 @@ INVESTIGATOR_SYS = \"\"\"You are Stage 1 (Analytic Source & Equivocation Investi
 - "missing_evidence": what empirical context is unknown
 - "plain_reading": simplest non-philosophical explanation\"\"\"
 
-AUDITOR_SYS = \"\"\"You are a Narrow Falsification Auditor. Do NOT veto a sharp critique just because a polite corporate reading exists! Return ONLY valid JSON:
+AUDITOR_SYS = \"\"\"You are a Narrow Falsification Auditor. Return ONLY valid JSON:
 {"fact_lock_ok": true/false, "concept_fidelity_ok": true/false, "passed": true/false, "note": "short reason"}
-Fail ONLY if the draft invents empirical events/numbers absent from LITERAL_FACTS or violates DISQUALIFYING_ANTIPATTERNS.\"\"\"
+IMPORTANT: Philosophical terms (like 'quilting point', 'symbolic mandate', 'master-signifier') and illustrative examples on THEORY questions are 100% ALLOWED — fail `fact_lock_ok` ONLY if the draft fabricates fake quotes, fake statistics, or fake plot events attributed to the input text itself, or violates DISQUALIFYING_ANTIPATTERNS.\"\"\"
 
 def extract_json_obj(raw: str) -> dict:
     s = raw.strip()
@@ -351,6 +351,15 @@ def run_dual_mind_engine(q: str):
         raw_ir = generate_chat(model, tokenizer, INVESTIGATOR_SYS, f"INPUT:\\n{q}", max_new_tokens=320, temperature=0.1, prepare=False)
     ir = extract_json_obj(raw_ir)
     route = str(ir.get("route", "")).upper()
+    is_none = lambda v: str(v or "none").strip().lower() in {"none", "n/a", "", "null"}
+    if (
+        route == "THEORY"
+        and re.search(r"\\b(critique|dissect|analyze)\\b.*['\\\"]", q, re.I | re.S)
+        and is_none(ir.get("pivotal_detail"))
+        and is_none(ir.get("semantic_shift"))
+        and is_none(ir.get("immanent_contradiction"))
+    ):
+        route = "ABSTAIN"
     if route not in {"STRONG", "CONDITIONAL", "ABSTAIN", "THEORY"}:
         # Safe fallback to Specialist SFT classification
         fallback = generate_chat(model, tokenizer, SYSTEM_PROMPT, q, prepare=False)

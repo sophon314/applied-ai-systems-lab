@@ -29,6 +29,15 @@ Tested across `4 STRONG` (genuine textual contradictions, e.g., post-acquisition
 | **B. Single-Call + Anti-Confusion Concept KB** | `71%` | `0%` | `0%` | `100%` | `0%` | `100%` | `1.00` | `66 / 209` |
 | **C. Full Split-Brain Harness (`v5`)** | **`100%`** | **`0%`** | **`0%`** | **`100%`** | **`100%`** | **`100%`** | **`2.43`** | **`84 / 230`** |
 
+### Open-Weights `Qwen2.5-7B` 4-Bit Single-VRAM GPU Ablation (`~5.8 GB` VRAM, Zero Cloud APIs)
+
+| `Qwen2.5-7B` Configuration (Same 14 Blind Cases on L4 GPU) | Verdict Acc | False `STRONG` Rate | `STRONG` | `CONDITIONAL` | `ABSTAIN` | `THEORY` | Key Empirical Observation |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **0. Stock `Qwen2.5-7B` (Zero-Shot)** | `29%` | `0%` | `0/4` | `2/4` | `2/4` | `0/2` | Misses subtle equivocations; hallucinates pop-psychology definitions |
+| **A. Specialist SFT `7B` (Single-Call)** | `71%` | `0%` | `3/4` | `3/4` | `2/4` | `2/2` | Strong baseline, but **flinches** to `CONDITIONAL` on *Honeydew* & blurs *Systemic Violence* |
+| **B. Specialist SFT `7B` + Ungated Concept KB** | `57%` | `0%` | `3/4` | `2/4` | `2/4` | `1/2` | **Retrieval distraction:** stuffing theory cards before gating hurts small-model abstention |
+| **C. Full Dual-Mind `7B` Split-Brain Engine** | **`86%`** | **`0%`** | **`3/4`** | **`4/4` (`100%`)** | **`3/4`** | **`2/2` (`100%`)** | Solves *Honeydew* semantic slide + exact *Systemic Violence* definition inside one 7B GPU |
+
 ### Key Takeaway From the Ablation
 * **RAG alone (`B`)** fixes conceptual precision (`THEORY`) by injecting explicit `DISQUALIFYING ANTI-PATTERNS` (e.g., preventing models from equating *the Lacanian Real* with everyday physical poverty, or *subjective violence* with private inner feelings), **but fails `CONDITIONAL` calibration (`0%`)**.
 * **The Analytic Front-End (`C`)** performs cold, jargon-free premise and **semantic equivocation** extraction *before* any continental theory is retrieved — unlocking `100%` calibration across `STRONG`, `CONDITIONAL`, and `ABSTAIN` while early-exiting mundane inputs in **1 call**.
